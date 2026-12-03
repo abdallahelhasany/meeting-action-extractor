@@ -46,5 +46,15 @@
     </main>
 
     <footer class="footer">Abdallah Elhasany | عبدالله الحسني</footer>
+<script>
+document.querySelectorAll('table').forEach(function (t) {
+    var heads = Array.prototype.map.call(t.querySelectorAll('thead th'), function (h) { return h.textContent.trim(); });
+    t.querySelectorAll('tbody tr').forEach(function (tr) {
+        Array.prototype.forEach.call(tr.children, function (td, i) {
+            if (td.tagName === 'TD' && heads[i] && td.colSpan < 2) { td.setAttribute('data-label', heads[i]); }
+        });
+    });
+});
+</script>
 </body>
 </html>
