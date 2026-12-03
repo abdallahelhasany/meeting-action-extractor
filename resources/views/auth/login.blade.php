@@ -21,6 +21,11 @@
         </div>
         <button class="btn" type="submit">Sign in</button>
     </form>
+        <p class="demo-note">
+            <strong>Demo accounts</strong><br>
+            demo@example.com<br>
+            Password: <span class="pw">password</span>
+        </p>
     <p class="meta" style="margin-top:18px">No account yet? <a href="{{ route('register') }}">Create one</a>.</p>
 </div>
 @endsection
