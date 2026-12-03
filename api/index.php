@@ -8,6 +8,29 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
+// Serverless defaults. Applied before the app boots so it works however it is
+// deployed (CLI deploys read vercel.json "env"; git deploys do not). Real
+// environment variables set on the Vercel project still win.
+foreach ([
+    'APP_ENV' => 'production',
+    'APP_DEBUG' => 'false',
+    'LOG_CHANNEL' => 'stderr',
+    'SESSION_DRIVER' => 'cookie',
+    'SESSION_SECURE_COOKIE' => 'true',
+    'CACHE_STORE' => 'array',
+    'QUEUE_CONNECTION' => 'sync',
+    'APP_MAINTENANCE_DRIVER' => 'file',
+    'DB_CONNECTION' => 'sqlite',
+    'DB_DATABASE' => '/tmp/database.sqlite',
+    'VIEW_COMPILED_PATH' => '/tmp/storage/framework/views',
+] as $key => $value) {
+    if (getenv($key) === false && !isset($_SERVER[$key]) && !isset($_ENV[$key])) {
+        putenv("$key=$value");
+        $_ENV[$key] = $value;
+        $_SERVER[$key] = $value;
+    }
+}
+
 // Vercel sits behind a proxy; mark the request as HTTPS so Laravel
 // generates https URLs without changing the app's trust config.
 if (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') {
