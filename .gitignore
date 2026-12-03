@@ -30,3 +30,4 @@ Thumbs.db
 /database/*.sqlite-journal
 .vercel
 .env.*
+.env*

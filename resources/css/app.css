@@ -169,3 +169,24 @@ details[open] > summary { background: rgba(200, 223, 219, .35); }
 }
 .item-tools details[open] { flex: 1 0 100%; order: 2; }
 .item-tools form:not(.edit-form) { order: 1; }
+
+/* ---- phone layout (<=720px): no sideways page scroll, wrapping nav, thumb-sized controls ---- */
+@media (max-width:720px){
+  html,body{max-width:100%}
+  img,svg,video,canvas{max-width:100%;height:auto}
+  pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
+  h1{font-size:22px;overflow-wrap:anywhere}
+  .header-inner{height:auto;min-height:60px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap;gap:6px 14px;padding-left:16px;padding-right:16px}
+  .nav{order:3;flex:1 1 100%;width:100%;margin-left:0;flex-wrap:wrap;gap:2px 14px}
+  .nav a{padding-top:8px;padding-bottom:8px;white-space:nowrap}
+  .container{padding-left:16px;padding-right:16px}
+  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  th,td{white-space:normal;min-width:84px}
+  .btn,button,input[type=submit]{min-height:44px}
+  input,select,textarea{min-height:44px;font-size:16px}
+  input[type=checkbox],input[type=radio]{min-height:0;width:20px;height:20px}
+  .card{padding:18px}
+  .row-between,.page-head,.page-actions,.actions,.chat-foot,.card-head{flex-wrap:wrap}
+  main *,.page *,.container *{min-width:0}
+  th,td{min-width:84px}
+}
